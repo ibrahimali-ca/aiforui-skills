@@ -2,8 +2,12 @@ name: Sync from emilkowalski/skills
 
 on:
   schedule:
-    - cron: "0 9 * * 1"  # Every Monday 09:00 UTC
+    - cron: "17 9 * * *"  # Daily at 09:17 UTC
   workflow_dispatch:
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
 
 permissions:
   contents: write

@@ -54,16 +54,32 @@ print(f"upstream: {len(upstream)} skills | kept-only: {retired or 'none'}")
 PY
 
 # Keep a plugin manifest in sync so the fork installs as a Claude Code plugin.
-python3 - <<'PY'
+TMP_DIR="$TMP_DIR" python3 - <<'PY'
 import glob
 import json
 import os
+from pathlib import Path
 
 skills = sorted(path for path in glob.glob("skills/*") if os.path.isdir(path))
 os.makedirs(".claude-plugin", exist_ok=True)
+upstream_plugin = Path(os.environ["TMP_DIR"]) / ".claude-plugin" / "plugin.json"
+plugin = json.loads(upstream_plugin.read_text()) if upstream_plugin.exists() else {}
+plugin.update({"name": "aiforui", "skills": ["./" + path for path in skills]})
 with open(".claude-plugin/plugin.json", "w", encoding="utf-8") as handle:
-    json.dump({"name": "aiforui", "skills": ["./" + path for path in skills]}, handle, indent=2)
+    json.dump(plugin, handle, indent=2)
     handle.write("\n")
+
+# Keep the root plugin's marketplace entry consistent with its fork name.
+upstream_marketplace = upstream_plugin.with_name("marketplace.json")
+if upstream_marketplace.exists():
+    marketplace = json.loads(upstream_marketplace.read_text())
+    marketplace["name"] = "aiforui"
+    for entry in marketplace.get("plugins", []):
+        if entry.get("source") == "./":
+            entry["name"] = "aiforui"
+    with open(".claude-plugin/marketplace.json", "w", encoding="utf-8") as handle:
+        json.dump(marketplace, handle, indent=2)
+        handle.write("\n")
 PY
 
 echo "Synced $(find skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ') skills from upstream."

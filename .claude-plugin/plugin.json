@@ -1,5 +1,22 @@
 {
   "name": "aiforui",
+  "description": "Skills for designers and engineers to build better user interfaces: animation, motion, gestures, polish, and design review.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Emil Kowalski",
+    "url": "https://emilkowal.ski"
+  },
+  "homepage": "https://aiforui.dev/skills",
+  "repository": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "animation",
+    "motion",
+    "ui",
+    "design-engineering"
+  ],
+  "icon": "./.claude-plugin/icon.png",
   "skills": [
     "./skills/animate",
     "./skills/animate-expo",
@@ -15,6 +32,7 @@
     "./skills/fix-layout-shift",
     "./skills/gestures",
     "./skills/improve-animations",
+    "./skills/interrupt-ui",
     "./skills/learn-taste",
     "./skills/mobile-native",
     "./skills/pick-ui-library",
