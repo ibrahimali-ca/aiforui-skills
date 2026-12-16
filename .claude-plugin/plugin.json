@@ -16,7 +16,6 @@
     "ui",
     "design-engineering"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "skills": [
     "./skills/animate",
     "./skills/animate-expo",
