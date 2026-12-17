@@ -38,6 +38,7 @@
     "./skills/prototype",
     "./skills/remove-animations",
     "./skills/review-animations",
+    "./skills/ui-research",
     "./skills/write-swift"
   ]
 }
